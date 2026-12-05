@@ -3,15 +3,7 @@ const issues = [
     title: "GROOVE XR — Feel the Groove"
   },
   {
-    title: "Quiet Form",
-    meta: "Issue 02  /  Object",
-    heading: "의자가 공간에 남기는 선",
-    image: "assets/quiet-form.webp",
-    alt: "햇살이 닿은 합판 의자의 둥근 등받이와 굽은 다리",
-    paragraphs: [
-      "빈 의자를 옆에서 보면 등받이의 기울기가 먼저 보인다. 몸이 닿는 자리는 완만하게 패였고, 다리는 바닥을 향해 조금씩 벌어진다. 앉아 있는 사람이 없어도 그 선에는 누군가의 자세가 남아 있다.",
-      "오후가 되면 등받이의 곡선이 벽에 한 번 더 그려진다. 나뭇결은 빛을 받은 쪽에서만 선명해지고, 좌판 아래에는 손바닥만 한 그늘이 고인다. 의자를 옮기지 않아도 방의 풍경은 달라진다."
-    ]
+    title: "서울 약과"
   }
 ];
 const about = {
@@ -19,8 +11,8 @@ const about = {
   meta: "Independent culture journal",
   heading: "가까이 두고 오래 보는 것들",
   paragraphs: [
-    "Groove는 매 호 하나의 소리나 사물을 골라 자세히 들여다보는 독립 매거진입니다. 우리가 관심을 두는 것은 레코드의 첫 음을 기다리는 손, 오래 앉은 의자의 가장자리처럼 사용하면서 생기는 장면입니다.",
-    "첫 번째 표지는 Groove 랜딩페이지로 이어집니다. 두 번째 표지에서는 의자에 관한 짧은 에세이를 읽을 수 있습니다."
+    "Groove는 매 호 하나의 소리나 사물을 골라 자세히 들여다보는 독립 매거진입니다. 음악을 고르는 방식부터 간식을 만드는 재료까지, 일상에서 만나는 선택을 기록합니다.",
+    "첫 번째 표지는 Groove 랜딩페이지로 이어집니다. 두 번째 표지를 열면 서울약과를 소개한 뉴스1 기사를 읽을 수 있습니다."
   ]
 };
 const track = document.querySelector("#track");
@@ -85,9 +77,6 @@ function openReader(entry) {
   reader.scrollTop = 0;
   document.querySelector("#close-reader").focus({preventScroll:true});
 }
-document.querySelectorAll("button[data-issue]").forEach(button => {
-  button.addEventListener("click", () => openReader(issues[Number(button.dataset.issue)]));
-});
 document.querySelector("#about").addEventListener("click", () => openReader(about));
 document.querySelector("#close-reader").addEventListener("click", () => reader.close());
 reader.addEventListener("click", event => {
