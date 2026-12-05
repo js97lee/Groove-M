@@ -5,7 +5,7 @@
   const rows = Array.from(player.querySelectorAll(".mix-track"));
   const playButton = player.querySelector(".mix-play");
   const repeatButton = player.querySelector(".mix-repeat");
-  const cover = player.closest(".card").querySelector(".issue-art");
+  const cover = document.querySelector(".issue-art");
   const title = player.querySelector(".mix-song");
   const genre = player.querySelector(".mix-genre");
   const originalGenre = genre.textContent;
@@ -18,6 +18,7 @@
   let repeat = false;
   let finished = false;
   let selection = 0;
+  let primer = null;
 
   function timestamp(seconds) {
     const value = Math.max(0, Math.floor(Number(seconds) || 0));
@@ -68,6 +69,7 @@
   }
 
   function choose(index) {
+    finishPrimer();
     selection++;
     current = (index + rows.length) % rows.length;
     const row = rows[current];
@@ -85,6 +87,7 @@
   }
 
   async function start() {
+    finishPrimer();
     if (finished) choose(0);
     const pending = selection;
     if (audio.error) audio.load();
@@ -94,7 +97,7 @@
       await audio.play();
     } catch (problem) {
       if (pending === selection && problem.name !== "AbortError") {
-        error.textContent = "음원을 재생할 수 없습니다. 연결을 확인하고 재생을 다시 눌러 주세요.";
+        error.textContent = problem.name === "NotAllowedError" ? "재생 버튼을 눌러 음악을 시작해 주세요." : "음원을 재생할 수 없습니다. 연결을 확인하고 다시 눌러 주세요.";
         updateState();
       }
     }
@@ -149,11 +152,35 @@
       try { navigator.mediaSession.setActionHandler(action,handler); } catch {}
     }
   }
-  document.querySelector("[data-start-yakgwa]").addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    player.querySelector(".songbook").open = true;
-    if (audio.paused) start();
-  });
+  // Reuse the gesture on the camera button to authorize this audio element on mobile.
+  function finishPrimer() {
+    if (!primer) return;
+    const {muted, time} = primer;
+    primer = null;
+    audio.pause();
+    if (audio.readyState && !audio.ended) audio.currentTime = time;
+    audio.muted = muted;
+  }
+  function prepareForScan() {
+    if (!audio.paused || primer || finished) return;
+    const pending = {muted:audio.muted, time:audio.currentTime || 0};
+    primer = pending;
+    audio.muted = true;
+    audio.play().catch(() => {}).finally(() => {
+      if (primer === pending) finishPrimer();
+    });
+  }
+  window.YakgwaMusic = {
+    prepareForScan,
+    async playPackageTrack(id) {
+      const index = rows.findIndex(row => row.dataset.track === id);
+      if (index < 0) return false;
+      finishPrimer();
+      if (current !== index || finished) choose(index);
+      if (audio.paused) await start();
+      return !audio.paused;
+    }
+  };
   const firstTempleTrack = rows.findIndex(row => row.dataset.edition === "templestay");
   function openLinkedPlaylist() {
     if (location.hash !== "#playlist" && location.hash !== "#templestay") return;

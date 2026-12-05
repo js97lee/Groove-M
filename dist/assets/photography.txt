@@ -28,3 +28,5 @@ Produce a striking ORIGINAL editorial music cover photograph, landscape 4:3. The
 Templestay edition — original synthesized instrumental arrangements.
 playlist/dawn-bell-front.webp — original AI artwork, front-facing yakgwa with an illustrated dawn bell pavilion on the carton.
 playlist/moonlit-eaves-front.webp — original AI artwork, front-facing yakgwa with moonlit temple eaves and a hanging wind chime on the carton.
+
+서울약과 패키지 인식용 5종 앞면: 기존 서울시 제공 제품 단체 사진의 포장 부분을 잘라 정면 보정. 출처 https://www.news1.kr/local/moi/6362234

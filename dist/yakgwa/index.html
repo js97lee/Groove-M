@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f2"><meta name="description" content="서울약과 패키지의 풍경을 비추고, 그 그림에 어울리는 국악풍 연주곡을 들어보세요.">
+  <title>서울약과 Sessions — Groove</title>
+  <link rel="icon" href="../assets/groove.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../playlist/playlist.css"><link rel="stylesheet" href="./yakgwa.css">
+  <script defer src="../playlist/playlist.js"></script><script defer src="./camera.js"></script>
+</head><body>
+  <a class="skip" href="#scan">스캔으로 이동</a>
+  <header class="topbar frame"><a class="brand" href="../" aria-label="Groove 홈"><img src="../assets/groove-glasses.svg" alt="" width="46" height="23"><span>Groove</span></a>
+    <nav aria-label="주 메뉴"><a href="../#seoul-yakgwa">이슈 목록</a><a href="#playlist">수록곡</a><a href="#news">뉴스</a></nav></header>
+  <main class="frame yakgwa-detail">
+    <header class="issue-heading"><p class="eyebrow"><i></i>Issue 02 · Food &amp; Music</p><h1>서울약과 <em lang="en">Sessions</em></h1></header>
+    <section class="scanner" id="scan" aria-labelledby="scan-title">
+      <div class="viewfinder">
+        <img class="issue-art" src="../playlist/honey-gate-front.webp" width="1200" height="900" alt="광화문 그림 상자 위의 꽃무늬 서울약과 정면 커버">
+        <video id="camera-view" muted playsinline autoplay hidden aria-label="패키지 인식용 카메라 미리보기"></video>
+        <div id="scan-guide" aria-hidden="true" hidden><span></span></div>
+        <span class="view-credit">AI 커버</span>
+      </div>
+      <div class="scanner-copy">
+        <p class="scan-label" lang="en">Package to Music</p>
+        <h2 id="scan-title">패키지에 담긴<br><em>서울을 듣다</em></h2>
+        <p>카메라에 서울약과 상자 한 개의 앞면을 비춰보세요. 풍경 그림을 알아보면 그 포장에 연결된 곡이 재생됩니다.</p>
+        <div class="scan-actions">
+          <button id="scan-start" type="button"><span class="camera-icon" aria-hidden="true"></span><span>카메라로 인식하기</span></button>
+          <button id="scan-stop" type="button" hidden>스캔 중지</button>
+          <button id="scan-play" type="button" hidden>인식한 곡 재생</button>
+          <button id="photo-pick" type="button">사진으로 인식</button>
+          <input id="scan-photo" type="file" accept="image/*" hidden>
+          <a href="#playlist">직접 곡 선택</a>
+        </div>
+        <p class="scan-status" id="scan-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <small class="device-note">카메라 영상은 이 기기에서만 처리합니다.</small>
+      </div>
+    </section>
+    <details class="package-guide"><summary>인식할 수 있는 패키지 5종</summary>
+      <ul><li data-package="honey-gate"><img src="./packages/honey-gate.webp" width="104" height="144" loading="lazy" alt="광화문 그림 패키지 앞면"><b>광화문</b><span>광화문 꿀빛</span></li>
+<li data-package="bukchon"><img src="./packages/bukchon.webp" width="104" height="144" loading="lazy" alt="한옥 골목 그림 패키지 앞면"><b>한옥 골목</b><span>북촌 느린 걸음</span></li>
+<li data-package="namsan"><img src="./packages/namsan.webp" width="104" height="144" loading="lazy" alt="남산 숲길 그림 패키지 앞면"><b>남산 숲길</b><span>남산 달맞이</span></li>
+<li data-package="dawn-bell"><img src="./packages/dawn-bell.webp" width="104" height="144" loading="lazy" alt="열기구 그림 패키지 앞면"><b>열기구</b><span>새벽 종각</span></li>
+<li data-package="moonlit-eaves"><img src="./packages/moonlit-eaves.webp" width="104" height="144" loading="lazy" alt="은빛 건축물 그림 패키지 앞면"><b>은빛 건축물</b><span>처마 끝의 달</span></li></ul><p>패키지 사진 제공 서울시 · 각 그림에 연결된 Groove 수록곡</p>
+    </details>
+    <div class="detail-bottom">
+      <section class="mix-deck" id="playlist" data-color="gold" aria-labelledby="mix-heading">
+        <header class="mix-top" id="templestay"><h2 id="mix-heading">서울약과 <em lang="en">Sessions</em></h2><span>5곡 · 9:23</span></header>
+        <p class="mix-now"><b class="mix-song">광화문 꿀빛</b><span class="mix-genre">국악풍 K-POP · AI 경음악</span></p>
+        <input class="mix-seek" type="range" min="0" max="103" value="0" step=".1" aria-label="플레이리스트 재생 위치">
+        <div class="mix-clock" aria-hidden="true"><span class="mix-current">0:00</span><span class="mix-total">1:43</span></div>
+        <div class="mix-controls"><button class="mix-skip mix-prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2v12H3zm13 0v12l-10-6z"/></svg></button><button class="mix-play" type="button"><span class="mix-sign" aria-hidden="true"></span><span class="mix-play-label">재생</span></button><button class="mix-skip mix-next" type="button" aria-label="다음 곡"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4h2v12h-2zM4 4l10 6-10 6z"/></svg></button><button class="mix-repeat" type="button" aria-pressed="false">전체 반복</button></div>
+        <span class="mix-status visually-hidden" role="status"></span><p class="mix-error" role="status"></p>
+
+        <details class="songbook" open>
+          <summary>수록곡 <span>5</span></summary>
+          <ol class="mix-list" aria-label="재생할 곡 선택">
+            <li><button class="mix-track" type="button" aria-pressed="true" data-track="honey-gate" data-src="../playlist/honey-gate.mp3" data-cover="../playlist/honey-gate-front.webp" data-title="광화문 꿀빛" data-color="gold" data-duration="103" data-alt="광화문 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">01</span><span class="mix-title">광화문 꿀빛<span class="mix-desc">가야금풍 리프 · 팝 그루브</span></span><span class="mix-duration">1:43</span></button></li>
+            <li><button class="mix-track" type="button" aria-pressed="false" data-track="bukchon" data-src="../playlist/bukchon.mp3" data-cover="../playlist/bukchon-front.webp" data-title="북촌 느린 걸음" data-color="jade" data-duration="113" data-alt="북촌 한옥 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">02</span><span class="mix-title">북촌 느린 걸음<span class="mix-desc">대금풍 선율 · 느긋한 R&B</span></span><span class="mix-duration">1:53</span></button></li>
+            <li><button class="mix-track" type="button" aria-pressed="false" data-track="namsan" data-src="../playlist/namsan.mp3" data-cover="../playlist/namsan-front.webp" data-title="남산 달맞이" data-color="plum" data-duration="101" data-alt="남산서울타워 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">03</span><span class="mix-title">남산 달맞이<span class="mix-desc">장구풍 타악 · 야간 신스팝</span></span><span class="mix-duration">1:41</span></button></li>
+            <li>
+              <button class="mix-track" type="button" aria-pressed="false" data-edition="templestay"
+                data-track="dawn-bell" data-src="../playlist/dawn-bell.mp3" data-cover="../playlist/dawn-bell-front.webp"
+                data-title="새벽 종각" data-color="mist" data-duration="118" data-alt="새벽 산사의 종각을 그린 상자 위에 세운 꽃무늬 약과 정면 커버">
+                <span class="mix-num">04</span><span class="mix-title">새벽 종각<span class="mix-desc">템플스테이 · 범종과 목탁, 대금풍 선율</span></span><span class="mix-duration">1:58</span>
+              </button>
+            </li>
+            <li>
+              <button class="mix-track" type="button" aria-pressed="false" data-edition="templestay"
+                data-track="moonlit-eaves" data-src="../playlist/moonlit-eaves.mp3" data-cover="../playlist/moonlit-eaves-front.webp"
+                data-title="처마 끝의 달" data-color="dusk" data-duration="126" data-alt="저녁달과 처마 끝 풍경을 그린 상자 위에 세운 꽃무늬 약과 정면 커버">
+                <span class="mix-num">05</span><span class="mix-title">처마 끝의 달<span class="mix-desc">템플스테이 · 풍경 소리와 가야금풍 명상곡</span></span><span class="mix-duration">2:06</span>
+              </button>
+            </li>
+          </ol>
+        </details>
+        <audio preload="metadata" aria-label="서울약과 음악"></audio>
+      </section>
+
+      <section class="article-news" id="news" aria-labelledby="news-title">
+        <header><span class="eyebrow">관련 뉴스</span><span>뉴스1 · <time datetime="2026-11-23">2026.11.23</time></span></header>
+        <h2 id="news-title"><a href="https://www.news1.kr/local/moi/6362234" target="_blank" rel="noopener noreferrer">두부 만들고 남은 콩비지가 약과로…서울시, 친환경 간식 첫 출시</a></h2>
+        <p>서울시와 대상이 두부를 만들 때 나오는 콩비지를 약과 반죽에 넣고 오븐에 구웠습니다. 고구마와 두부를 담은 ‘서울GO구마바’도 함께 선보였습니다.</p>
+        <figure><img src="../assets/seoul-yakgwa.webp" alt="서울의 풍경을 그린 서울약과 다섯 가지 포장과 서울GO구마바" width="1200" height="896" loading="lazy"><figcaption>서울약과 패키지 · 서울시 제공</figcaption></figure>
+        <a class="news-link" href="https://www.news1.kr/local/moi/6362234" target="_blank" rel="noopener noreferrer">뉴스1 원문 읽기</a>
+      </section>
+    </div>
+  </main>
+  <footer class="frame"><span>© Groove Journal</span><a href="../#seoul-yakgwa">Issue Archive</a></footer>
+</body></html>

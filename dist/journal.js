@@ -47,12 +47,16 @@ function goToIssue(index, animate = true) {
 }
 document.querySelector("#prev").addEventListener("click", () => goToIssue(current - 1));
 document.querySelector("#next").addEventListener("click", () => goToIssue(current + 1));
-indexLinks.forEach((link, i) => link.addEventListener("click", event => {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  history.replaceState(null, "", link.hash);
-  goToIssue(i);
-}));
+// Restore the same cover when the visitor returns from an issue.
+cards.forEach((card, i) => {
+  const remember = event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      history.replaceState(null, "", "#" + card.id);
+    }
+  };
+  indexLinks[i].addEventListener("click", remember);
+  card.querySelector(".issue-link").addEventListener("click", remember);
+});
 track.addEventListener("scroll", reflectScroll, {passive:true});
 const resize = new ResizeObserver(reflectScroll);
 cards.forEach(card => resize.observe(card));
@@ -65,6 +69,10 @@ track.addEventListener("keydown", event => {
   goToIssue(index);
 });
 function showLinkedCard() {
+  if (["#playlist", "#templestay"].includes(location.hash)) {
+    location.replace("./yakgwa/" + location.hash);
+    return;
+  }
   const target = document.getElementById(location.hash.slice(1));
   const index = cards.indexOf(target?.closest(".card"));
   if (index >= 0) goToIssue(index, false);
@@ -82,17 +90,7 @@ function renderPodcastNews(episode) {
   if (date < stamp.dateTime) return;
   stamp.dateTime = date;
   stamp.textContent = date.replaceAll("-", ".");
-  const entries = stories.slice(0, 2).map(item => {
-    const li = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = item.url;
-    link.textContent = item.title;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    li.append(link);
-    return li;
-  });
-  document.querySelector("#daily-stories").replaceChildren(...entries);
+  document.querySelector("#daily-story").textContent = stories[0].title;
 }
 async function refreshPodcastNews() {
   const controller = new AbortController();

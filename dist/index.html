@@ -9,16 +9,14 @@
   <link rel="icon" href="assets/groove.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/ttf" href="assets/instrument-serif-400-italic.ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="./playlist/playlist.css">
   <script defer src="./podcast/catalog.js"></script>
   <script defer src="journal.js"></script>
-  <script defer src="./playlist/playlist.js"></script>
 </head>
 <body>
   <a class="skip" href="#issues">이슈 목록으로 이동</a>
   <header class="topbar frame">
     <a class="brand" href="./" aria-label="Groove 홈"><img src="assets/groove-glasses.svg" width="46" height="23" alt=""><span>Groove</span></a>
-    <nav aria-label="주 메뉴"><a href="#playlist">플리</a><a href="./podcast/index.html">팟캐스트</a><a class="current" href="#issues" aria-current="page">Issues</a><button id="about" type="button">About</button></nav>
+    <nav aria-label="주 메뉴"><a href="./yakgwa/#playlist">플리</a><a href="./podcast/index.html">팟캐스트</a><a class="current" href="#issues" aria-current="page">Issues</a><button id="about" type="button">About</button></nav>
   </header>
   <main class="frame">
     <section class="intro" id="issues" aria-labelledby="page-title">
@@ -29,10 +27,10 @@
     <section aria-labelledby="collection" aria-roledescription="캐러셀" class="collection">
       <div class="utility">
         <h2 id="collection" class="visually-hidden">이슈 목록</h2>
-        <nav class="issue-index" aria-label="카드 바로가기">
-          <a href="#groove-xr" aria-current="true"><small>01</small> XR</a>
-          <a href="#seoul-yakgwa"><small>02</small> 서울약과</a>
-          <a href="#groove-daily"><small>03</small> 팟캐스트</a>
+        <nav class="issue-index" aria-label="이슈 상세 바로가기">
+          <a href="https://groove-web-sooty.vercel.app/landing" aria-current="true"><small>01</small> XR</a>
+          <a href="./yakgwa/"><small>02</small> 서울약과</a>
+          <a href="./podcast/"><small>03</small> 팟캐스트</a>
         </nav>
         <div class="controls">
           <span class="count" aria-hidden="true"><b id="number">01</b><span>/</span>03</span>
@@ -58,72 +56,32 @@
           </a>
         </article>
         <article class="card yakgwa" id="seoul-yakgwa" data-issue="서울약과" aria-labelledby="yakgwa-title">
-          <a class="issue-link" href="https://www.news1.kr/local/moi/6362234" target="_blank" rel="noopener noreferrer" aria-label="서울약과 뉴스1 기사 원문 열기">
+          <a class="issue-link" href="./yakgwa/" aria-label="서울약과 상세 열기 — 패키지 스캔, 플레이리스트, 뉴스">
             <span class="cover">
-              <img class="issue-art" src="./playlist/honey-gate-front.webp" alt="꽃무늬 약과 정면과 광화문 그림 상자" width="1200" height="900" draggable="false">
+              <img src="./playlist/honey-gate-front.webp" alt="꽃무늬 약과 정면과 광화문 그림 상자" width="1200" height="900" draggable="false">
               <span class="edition">VOL. 02</span><span class="art-credit">AI 커버</span>
             </span>
+            <div class="issue-body">
+              <p class="kicker">Food &amp; Music <i></i> Issue 02</p><h2 class="issue-title" id="yakgwa-title">서울약과</h2>
+              <p class="issue-description">약과 상자에 그려진 서울을 비추면, 그 풍경에 어울리는 음악이 흐릅니다.</p>
+              <p class="issue-newsline"><b>뉴스1</b> 콩비지를 넣어 오븐에 구운 서울약과</p>
+              <span class="source-link">서울약과 상세 보기</span>
+            </div>
           </a>
-          <div class="issue-body">
-            <p class="kicker">Food &amp; Music <i></i> Issue 02</p>
-            <h2 class="issue-title" id="yakgwa-title">서울약과</h2>
-            <section class="news-brief" aria-labelledby="yakgwa-news-title">
-              <p class="news-source">뉴스1 <span>·</span> <time datetime="2026-11-23">2026.11.23</time></p>
-              <h3 id="yakgwa-news-title"><a href="https://www.news1.kr/local/moi/6362234" target="_blank" rel="noopener noreferrer">두부 만들고 남은 콩비지가 약과로…서울시, 친환경 간식 첫 출시</a></h3>
-              <p>서울시와 대상이 두부를 만들 때 나오는 콩비지를 약과 반죽에 넣고 오븐에 구웠습니다. 고구마와 두부를 담은 ‘서울GO구마바’도 함께 선보였습니다.</p>
-              <div class="news-actions"><a class="source-link" href="https://www.news1.kr/local/moi/6362234" target="_blank" rel="noopener noreferrer">뉴스1 원문 읽기</a><a class="source-link" data-start-yakgwa href="#playlist">수록곡 5곡 듣기</a></div>
-            </section>
-            <section class="mix-deck" id="playlist" data-color="gold" aria-labelledby="mix-heading">
-              <header class="mix-top" id="templestay"><h3 id="mix-heading">서울약과 <em lang="en">Sessions</em></h3><span>5곡 · 9:23</span></header>
-              <p class="mix-now"><b class="mix-song">광화문 꿀빛</b><span class="mix-genre">국악풍 K-POP · AI 경음악</span></p>
-              <input class="mix-seek" type="range" min="0" max="103" value="0" step=".1" aria-label="플레이리스트 재생 위치">
-              <div class="mix-clock" aria-hidden="true"><span class="mix-current">0:00</span><span class="mix-total">1:43</span></div>
-              <div class="mix-controls"><button class="mix-skip mix-prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2v12H3zm13 0v12l-10-6z"/></svg></button><button class="mix-play" type="button"><span class="mix-sign" aria-hidden="true"></span><span class="mix-play-label">재생</span></button><button class="mix-skip mix-next" type="button" aria-label="다음 곡"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4h2v12h-2zM4 4l10 6-10 6z"/></svg></button><button class="mix-repeat" type="button" aria-pressed="false">전체 반복</button></div>
-              <span class="mix-status visually-hidden" role="status"></span><p class="mix-error" role="status"></p>
-
-              <details class="songbook">
-                <summary>수록곡 보기 <span>5</span></summary>
-                <ol class="mix-list" aria-label="재생할 곡 선택">
-                  <li><button class="mix-track" type="button" aria-pressed="true" data-src="./playlist/honey-gate.mp3" data-cover="./playlist/honey-gate-front.webp" data-title="광화문 꿀빛" data-color="gold" data-duration="103" data-alt="광화문 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">01</span><span class="mix-title">광화문 꿀빛<span class="mix-desc">가야금풍 리프 · 팝 그루브</span></span><span class="mix-duration">1:43</span></button></li>
-                  <li><button class="mix-track" type="button" aria-pressed="false" data-src="./playlist/bukchon.mp3" data-cover="./playlist/bukchon-front.webp" data-title="북촌 느린 걸음" data-color="jade" data-duration="113" data-alt="북촌 한옥 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">02</span><span class="mix-title">북촌 느린 걸음<span class="mix-desc">대금풍 선율 · 느긋한 R&B</span></span><span class="mix-duration">1:53</span></button></li>
-                  <li><button class="mix-track" type="button" aria-pressed="false" data-src="./playlist/namsan.mp3" data-cover="./playlist/namsan-front.webp" data-title="남산 달맞이" data-color="plum" data-duration="101" data-alt="남산서울타워 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">03</span><span class="mix-title">남산 달맞이<span class="mix-desc">장구풍 타악 · 야간 신스팝</span></span><span class="mix-duration">1:41</span></button></li>
-                  <li>
-                    <button class="mix-track" type="button" aria-pressed="false" data-edition="templestay"
-                      data-src="./playlist/dawn-bell.mp3" data-cover="./playlist/dawn-bell-front.webp"
-                      data-title="새벽 종각" data-color="mist" data-duration="118" data-alt="새벽 산사의 종각을 그린 상자 위에 세운 꽃무늬 약과 정면 커버">
-                      <span class="mix-num">04</span><span class="mix-title">새벽 종각<span class="mix-desc">템플스테이 · 범종과 목탁, 대금풍 선율</span></span><span class="mix-duration">1:58</span>
-                    </button>
-                  </li>
-                  <li>
-                    <button class="mix-track" type="button" aria-pressed="false" data-edition="templestay"
-                      data-src="./playlist/moonlit-eaves.mp3" data-cover="./playlist/moonlit-eaves-front.webp"
-                      data-title="처마 끝의 달" data-color="dusk" data-duration="126" data-alt="저녁달과 처마 끝 풍경을 그린 상자 위에 세운 꽃무늬 약과 정면 커버">
-                      <span class="mix-num">05</span><span class="mix-title">처마 끝의 달<span class="mix-desc">템플스테이 · 풍경 소리와 가야금풍 명상곡</span></span><span class="mix-duration">2:06</span>
-                    </button>
-                  </li>
-                </ol>
-              </details>
-              <audio preload="metadata" aria-label="서울약과 음악"></audio>
-            </section>
-          </div>
         </article>
         <article class="card daily" id="groove-daily" data-issue="Groove Daily 팟캐스트" aria-labelledby="daily-title">
-          <a class="issue-link" href="./podcast/index.html" aria-label="Groove Daily 팟캐스트 열기">
+          <a class="issue-link" href="./podcast/" aria-label="Groove Daily 팟캐스트 상세 열기">
             <span class="cover">
-              <img src="./podcast/frequency.webp" width="900" height="900" alt="보랏빛 유리 파형을 담은 Groove Daily 팟캐스트 표지" draggable="false">
+              <img src="./podcast/frequency.webp" width="900" height="900" alt="보랏빛 유리 파형을 담은 Groove Daily 표지" draggable="false">
               <span class="edition">VOL. 03</span><span class="daily-type" lang="en">Groove <em>Daily</em></span>
             </span>
+            <div class="issue-body">
+              <p class="kicker">Podcast <i></i> Issue 03</p><h2 class="issue-title" id="daily-title">데일리 AI 팟캐스트</h2>
+              <p class="issue-description">XR 글래스와 휴대폰으로 듣는 한국어 AI·IT 뉴스 브리핑.</p>
+              <p class="issue-newsline"><b>회차 뉴스</b> <time id="daily-news-date" datetime="2026-12-05">2026.12.05</time><br><span id="daily-story">엔비디아·오픈AI 악재에 나스닥 2.37% 급락</span></p>
+              <span class="source-link">팟캐스트 상세 보기</span>
+            </div>
           </a>
-          <div class="issue-body">
-            <p class="kicker">Podcast <i></i> Issue 03</p>
-            <h2 class="issue-title" id="daily-title">데일리 AI 팟캐스트</h2>
-            <p class="issue-description">XR 글래스와 휴대폰으로 듣는 한국어 AI·IT 뉴스 브리핑.</p>
-            <div class="podcast-links"><a class="podcast-listen" href="./podcast/index.html"><span aria-hidden="true">▶</span> 팟캐스트 듣기</a><a href="./podcast/index.html?install=1">앱 설치</a></div>
-            <section class="daily-news" aria-labelledby="daily-news-title">
-              <header><h3 id="daily-news-title">방송에 나온 뉴스</h3><time id="daily-news-date" datetime="2026-12-05">2026.12.05</time></header>
-              <ul id="daily-stories"><li><a href="https://www.aib.vote/news/nvidia-openai-nasdaq-bitcoin-market-drop" target="_blank" rel="noopener noreferrer">엔비디아·오픈AI 악재에 나스닥 2.37% 급락</a></li><li><a href="https://www.aib.vote/news/rideflux-e2e-autonomous-driving-national-project" target="_blank" rel="noopener noreferrer">라이드플럭스, 380억 원 자율주행 과제 주관</a></li></ul>
-            </section>
-          </div>
         </article>
       </div>
       <div class="rail" aria-hidden="true"><span></span></div>
