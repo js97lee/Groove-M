@@ -1,5 +1,5 @@
-const CACHE = "groove-daily-shell-v2";
-const shell = ["./","./audio.css","./player.js","./catalog.json","./frequency.webp","./manifest.webmanifest","./icon-192.png","./icon-512.png","../style.css","../assets/groove-glasses.svg","../assets/dm-sans-400-normal.ttf","../assets/dm-sans-600-normal.ttf","../assets/dm-sans-800-normal.ttf","../assets/ibm-plex-mono-400-normal.ttf","../assets/instrument-serif-400-normal.ttf","../assets/instrument-serif-400-italic.ttf"];
+const CACHE = "groove-daily-shell-v3";
+const shell = ["./","./audio.css","./player.js","./catalog.js","./catalog.json","./frequency.webp","./manifest.webmanifest","./icon-192.png","./icon-512.png","../style.css","../assets/groove-glasses.svg","../assets/dm-sans-400-normal.ttf","../assets/dm-sans-600-normal.ttf","../assets/dm-sans-800-normal.ttf","../assets/ibm-plex-mono-400-normal.ttf","../assets/instrument-serif-400-normal.ttf","../assets/instrument-serif-400-italic.ttf"];
 const paths = new Set(shell.map(path=>new URL(path,self.location.href).pathname));
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(shell)).then(()=>self.skipWaiting()));

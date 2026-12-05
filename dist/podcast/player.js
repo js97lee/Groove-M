@@ -1,7 +1,7 @@
 "use strict";
 const $ = selector => document.querySelector(selector);
 const audio = $("#audio");
-const ENDPOINT = "https://itunes.apple.com/lookup?id=6819118467&entity=podcastEpisode&country=kr&limit=8";
+const {validHttps, validEpisode} = window.GrooveCatalog;
 const CATALOG_KEY = "groove.daily.catalog.v1";
 const PROGRESS_KEY = "groove.daily.progress.v1";
 const SPEED_KEY = "groove.daily.speed.v1";
@@ -17,24 +17,6 @@ function readStorage(key, fallback) {
 }
 function storeValue(key, value) {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Playback also works without storage. */ }
-}
-function validHttps(value) {
-  try { return new URL(value).protocol === "https:"; } catch { return false; }
-}
-function validEpisode(e) {
-  return e && typeof e.id === "string" && typeof e.title === "string" && Number.isFinite(Date.parse(e.date)) &&
-    e.seconds > 0 && validHttps(e.audio) && validHttps(e.url) && Array.isArray(e.stories);
-}
-function normalize(data) {
-  const items = [];
-  for (const row of data.results || []) {
-    if (row.collectionId !== 6819118467 || row.kind !== "podcast-episode") continue;
-    const stories = Array.from((row.description || "").matchAll(/(?:^|\n)\s*\d+[.)]\s*([^\n]+)\s*\n\s*(https:\/\/(?:www\.)?aib\.vote\/news\/[^\s<>]+)/g),
-      match => ({title:match[1].trim(),url:match[2]})).slice(0,15);
-    const e = {id:String(row.trackId), title:row.trackName, date:row.releaseDate, seconds:Math.round(row.trackTimeMillis/1000), audio:row.episodeUrl, url:row.trackViewUrl, stories};
-    if (validEpisode(e) && !items.some(other => other.id === e.id)) items.push(e);
-  }
-  return items.sort((a,b) => Date.parse(b.date)-Date.parse(a.date));
 }
 function time(seconds) {
   const n = Math.max(0,Math.floor(Number(seconds) || 0));
@@ -134,9 +116,7 @@ async function refresh(force=false) {
   loading=true;$("#refresh").disabled=true;$("#sync").textContent="최신 회차 확인 중…";
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),8500);
   try {
-    const r=await fetch(ENDPOINT,{signal:controller.signal,cache:"no-store",credentials:"omit"});
-    if(!r.ok)throw Error("catalog");const list=normalize(await r.json());
-    if(!list.length)throw Error("empty");
+    const list=await GrooveCatalog.latest(controller.signal);
     lastRefresh=Date.now();storeValue(CATALOG_KEY,{when:lastRefresh,list});applyCatalog(list);
     $("#sync").textContent="최근 확인 "+new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit"}).format(lastRefresh)+" · 한국시간";
   } catch {$("#sync").textContent="새 회차를 확인하지 못했습니다. 저장된 방송을 표시합니다.";}

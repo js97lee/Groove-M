@@ -5,8 +5,9 @@
   const rows = Array.from(player.querySelectorAll(".mix-track"));
   const playButton = player.querySelector(".mix-play");
   const repeatButton = player.querySelector(".mix-repeat");
-  const cover = player.querySelector(".mix-art img");
-  const genre = player.querySelector(".mix-deck h3");
+  const cover = player.closest(".card").querySelector(".issue-art");
+  const title = player.querySelector(".mix-song");
+  const genre = player.querySelector(".mix-genre");
   const originalGenre = genre.textContent;
   const seek = player.querySelector(".mix-seek");
   const now = player.querySelector(".mix-status");
@@ -74,6 +75,7 @@
     error.textContent = "";
     audio.pause();
     audio.src = row.dataset.src;
+    title.textContent = row.dataset.title;
     cover.src = row.dataset.cover;
     cover.alt = row.dataset.alt;
     genre.textContent = row.dataset.edition === "templestay" ? "템플스테이 · AI 명상 연주곡" : originalGenre;
@@ -141,18 +143,26 @@
     if (current < rows.length - 1 || repeat) skip(1);
     else { finished = true; updateState(); updateTime(); }
   });
-  document.querySelectorAll("[data-start-yakgwa]").forEach(link => {
-    link.addEventListener("click",event => {
-      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if(audio.paused) start();
-    });
-  });
   if ("mediaSession" in navigator) {
     const actions = {play:start,pause:()=>audio.pause(),previoustrack:()=>skip(-1),nexttrack:()=>skip(1),seekto:details=>setTime(details.seekTime)};
     for (const [action,handler] of Object.entries(actions)) {
       try { navigator.mediaSession.setActionHandler(action,handler); } catch {}
     }
   }
+  document.querySelector("[data-start-yakgwa]").addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    player.querySelector(".songbook").open = true;
+    if (audio.paused) start();
+  });
   const firstTempleTrack = rows.findIndex(row => row.dataset.edition === "templestay");
-  choose(location.hash === "#templestay" && firstTempleTrack >= 0 ? firstTempleTrack : 0);
+  function openLinkedPlaylist() {
+    if (location.hash !== "#playlist" && location.hash !== "#templestay") return;
+    player.querySelector(".songbook").open = true;
+    if (location.hash === "#templestay" && firstTempleTrack >= 0 && current !== firstTempleTrack) {
+      choose(firstTempleTrack);
+    }
+  }
+  choose(0);
+  openLinkedPlaylist();
+  window.addEventListener("hashchange", openLinkedPlaylist);
 })();

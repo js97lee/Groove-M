@@ -1,23 +1,17 @@
-.yakgwa-listen{display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid #806044;padding:3px 0 6px;margin:0 0 17px;font-size:.92rem;font-weight:600;color:#6b4929}
-.yakgwa-listen span{font-size:.72rem}.yakgwa-listen:hover{color:var(--ink)}
-#playlist{--mix-accent:#835121;--mix-soft:#f0e2ce;scroll-margin-top:20px;margin:clamp(40px,5vw,84px) 0 30px;border-top:1px solid var(--ink)}
+#playlist{--mix-accent:#835121;--mix-soft:#f0e2ce;scroll-margin-top:20px;margin:19px 0 0;border-top:1px solid var(--ink)}
 #playlist[data-color="jade"]{--mix-accent:#365b46;--mix-soft:#dce8de}
 #playlist[data-color="plum"]{--mix-accent:#644267;--mix-soft:#e9dced}
 #templestay{scroll-margin-top:20px}
 #playlist[data-color="mist"]{--mix-accent:#41566a;--mix-soft:#e1e7ea}
 #playlist[data-color="dusk"]{--mix-accent:#794c3a;--mix-soft:#f0e0d6}
-.mix-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(20px,2.3vw,38px) 0 19px}
-.mix-top h2{font:600 clamp(2rem,4.25vw,5rem)/1.04 DM,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.085em;margin:0}
-.mix-top h2 em{font:italic 400 1.12em/1 var(--serif);letter-spacing:-.045em}
-.mix-top>span,.mix-kind,.mix-num,.mix-duration,.mix-clock{font:400 .78rem/1.45 var(--mono);letter-spacing:.03em}
-.mix-top>span{color:var(--muted)}
-.mix-layout{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.16fr);border:1px solid var(--line);background:#f5f2eb}
-.mix-art{display:grid;place-items:center;position:relative;min-width:0;margin:0;background:#1b1411;overflow:hidden}
-.mix-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;display:block}
-.mix-art figcaption{position:absolute;top:16px;left:18px;color:#fff8ef;font:800 1.15rem/1 DM,sans-serif;letter-spacing:-.065em;text-shadow:0 1px 6px #29170d}
-.mix-deck{padding:clamp(19px,2.7vw,48px);min-width:0}
-.mix-kind{margin:0 0 7px;color:var(--mix-accent);text-transform:uppercase;letter-spacing:.08em}
-.mix-deck h3{font-size:clamp(1.27rem,1.8vw,2rem);letter-spacing:-.06em;margin:0 0 18px}
+.mix-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:14px}
+.mix-top h3{font-size:clamp(1.4rem,2vw,2rem);letter-spacing:-.065em;line-height:1.1;margin:0}
+.mix-top h3 em{font:italic 400 1.18em/1 var(--serif);letter-spacing:-.045em}
+.mix-top>span,.mix-num,.mix-duration,.mix-clock{font:400 .78rem/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.mix-now{margin:11px 0 0;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px}
+.mix-song{font-size:1rem;letter-spacing:-.03em}.mix-genre{font-size:.84rem;color:var(--mix-accent)}
+.songbook{margin-top:12px;border-block:1px solid var(--line)}.songbook summary{cursor:pointer;padding:11px 1px;font-size:.91rem;font-weight:600}
+.songbook summary span{font:400 .8rem var(--mono);color:var(--muted);margin-left:3px}
 .mix-list{list-style:none;margin:0;padding:0;border-top:1px solid #bdb5aa}
 .mix-track{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 9px;width:100%;text-align:left;border-bottom:1px solid #cec9c0;min-height:52px}
 .mix-track:hover,.mix-track[aria-pressed="true"]{background:var(--mix-soft)}
@@ -33,6 +27,4 @@
 .mix-skip:hover,.mix-repeat:hover{background:var(--mix-soft)}
 .mix-seek{display:block;width:100%;margin:12px 0 0;accent-color:var(--mix-accent);height:20px;cursor:pointer}
 .mix-clock{display:flex;align-items:center;justify-content:space-between;color:#5a534b}.mix-error{font-size:.89rem;color:#893b23}.mix-error:empty{display:none}
-@media(max-width:800px){.mix-layout{grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}.mix-deck{padding:16px}.mix-track{gap:7px}.mix-art figcaption{font-size:1rem}}
-@media(max-width:650px){.mix-layout{grid-template-columns:1fr}.mix-art{aspect-ratio:4 / 3}.mix-art img{position:static}.mix-top{align-items:center}.mix-top>span{font-size:.73rem}.mix-top h2{font-size:clamp(1.9rem,7.8vw,2.8rem)}.mix-deck h3{margin-bottom:13px}.mix-art figcaption{top:13px;left:14px}}
-@media(max-width:420px){.topbar nav{gap:10px;font-size:.83rem}.topbar .brand{gap:6px;font-size:1.64rem}.topbar .brand img{width:35px}.mix-top{gap:10px}.mix-skip{width:40px}.mix-play{padding-inline:13px}}
+@media(max-width:480px){.mix-track{gap:7px;padding-inline:5px}.mix-controls{gap:5px}.mix-repeat{padding-inline:10px}.mix-play{padding-inline:13px}.mix-skip{width:40px}.topbar nav{gap:10px;font-size:.84rem}.topbar .brand{font-size:1.7rem;gap:5px}.topbar .brand img{width:35px}}
