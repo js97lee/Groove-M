@@ -16,13 +16,10 @@ const cards = Array.from(track.querySelectorAll(".card"));
 const indexLinks = Array.from(document.querySelectorAll(".issue-index a"));
 let current = 0;
 
-// The outer covers snap to the edges, with the middle cover centered.
+let requested = null;
+
 function stopFor(index) {
-  const maximum = track.scrollWidth - track.clientWidth;
-  if (index === 0) return 0;
-  if (index === cards.length - 1) return maximum;
-  const card = cards[index];
-  return Math.max(0, Math.min(maximum, card.offsetLeft + (card.offsetWidth - track.clientWidth) / 2));
+  return Math.min(cards[index].offsetLeft, track.scrollWidth - track.clientWidth);
 }
 function reflectScroll() {
   const distance = i => Math.abs(track.scrollLeft - stopFor(i));
@@ -32,7 +29,7 @@ function reflectScroll() {
   }
   const previous = current;
   current = closest;
-  track.style.setProperty("--active-height", Math.ceil(cards[current].getBoundingClientRect().height) + "px");
+  if (requested !== null && distance(requested) < 2) requested = null;
   rail.style.setProperty("--progress", current * 100 + "%");
   number.textContent = String(current + 1).padStart(2, "0");
   indexLinks.forEach((link, index) => {
@@ -43,10 +40,14 @@ function reflectScroll() {
 }
 function goToIssue(index, animate = true) {
   const wrapped = (index + cards.length) % cards.length;
-  track.scrollTo({left: stopFor(wrapped), behavior: animate && !motion.matches ? "smooth" : "instant"});
+  // Crossing an end jumps directly to the other end, without sweeping past the middle issue.
+  const smooth = animate && !motion.matches && index === wrapped;
+  requested = wrapped;
+  track.scrollTo({left:stopFor(wrapped), behavior:smooth ? "smooth" : "instant"});
+  reflectScroll();
 }
-document.querySelector("#prev").addEventListener("click", () => goToIssue(current - 1));
-document.querySelector("#next").addEventListener("click", () => goToIssue(current + 1));
+document.querySelector("#prev").addEventListener("click", () => goToIssue((requested ?? current) - 1));
+document.querySelector("#next").addEventListener("click", () => goToIssue((requested ?? current) + 1));
 // Restore the same cover when the visitor returns from an issue.
 cards.forEach((card, i) => {
   const remember = event => {
@@ -58,14 +59,18 @@ cards.forEach((card, i) => {
   card.querySelector(".issue-link").addEventListener("click", remember);
 });
 track.addEventListener("scroll", reflectScroll, {passive:true});
-const resize = new ResizeObserver(reflectScroll);
-cards.forEach(card => resize.observe(card));
+// A swipe or trackpad gesture takes over from an in-flight button animation.
+for (const name of ["pointerdown","wheel"]) {
+  track.addEventListener(name, () => { requested = null; }, {passive:true});
+}
+new ResizeObserver(reflectScroll).observe(track);
 track.addEventListener("keydown", event => {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   if (event.target !== track && !event.target.closest(".issue-link")) return;
   event.preventDefault();
-  const index = (current + (event.key === "ArrowLeft" ? -1 : 1) + cards.length) % cards.length;
-  if (event.target !== track) cards[index].querySelector(".issue-link").focus({preventScroll:true});
+  const index = (requested ?? current) + (event.key === "ArrowLeft" ? -1 : 1);
+  const wrapped = (index + cards.length) % cards.length;
+  if (event.target !== track) cards[wrapped].querySelector(".issue-link").focus({preventScroll:true});
   goToIssue(index);
 });
 function showLinkedCard() {
