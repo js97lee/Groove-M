@@ -1,14 +1,6 @@
 const issues = [
   {
-    title: "On the Record",
-    meta: "Issue 01  /  Sound",
-    heading: "한 장의 레코드를 듣는 시간",
-    image: "assets/on-the-record.webp",
-    alt: "주홍색 테이블 위, 종이 슬리브에서 반쯤 꺼낸 바이닐 레코드",
-    paragraphs: [
-      "엄지로 가장자리를 받치고, 종이 슬리브에서 판을 꺼낸다. 턴테이블 위에 올리면 창가의 빛이 가느다란 홈을 따라 한 바퀴 돈다. 음악을 고르는 데 몇 초면 충분한 날에도 레코드는 두 손을 기다린다.",
-      "첫 음이 나오기 직전, 바늘이 내려앉는 작은 소리가 있다. 재킷을 뒤집어 곡 순서를 읽고 다시 자리에 앉는다. A면의 끝에서 잠깐 찾아오는 정적까지, 한 장을 듣는 시간에 포함된다."
-    ]
+    title: "On the Record"
   },
   {
     title: "Quiet Form",
@@ -28,7 +20,7 @@ const about = {
   heading: "가까이 두고 오래 보는 것들",
   paragraphs: [
     "Groove는 매 호 하나의 소리나 사물을 골라 자세히 들여다보는 독립 매거진입니다. 우리가 관심을 두는 것은 레코드의 첫 음을 기다리는 손, 오래 앉은 의자의 가장자리처럼 사용하면서 생기는 장면입니다.",
-    "각 표지를 열면 사진 한 장과 짧은 에세이를 함께 읽을 수 있습니다."
+    "첫 번째 표지는 Groove 랜딩페이지로 이어집니다. 두 번째 표지에서는 의자에 관한 짧은 에세이를 읽을 수 있습니다."
   ]
 };
 const track = document.querySelector("#track");
@@ -93,7 +85,7 @@ function openReader(entry) {
   reader.scrollTop = 0;
   document.querySelector("#close-reader").focus({preventScroll:true});
 }
-document.querySelectorAll(".issue-link").forEach(button => {
+document.querySelectorAll("button[data-issue]").forEach(button => {
   button.addEventListener("click", () => openReader(issues[Number(button.dataset.issue)]));
 });
 document.querySelector("#about").addEventListener("click", () => openReader(about));
