@@ -100,3 +100,14 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:420px){.frame{width:calc(100% - 36px)}.card{flex-basis:90%}.track{gap:12px}.cover{height:305px}.cover-title{font-size:4.75rem}.count{gap:5px}.controls{gap:8px}footer{flex-wrap:wrap;row-gap:5px}footer span:last-child{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.audio-promo{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(240px,22vw,365px);margin-top:clamp(20px,2.6vw,44px);color:#fffaf8;background:#190e20}
+.promo-art{display:block;position:absolute;right:0;top:0;height:100%;width:57%;object-fit:cover;object-position:50% 45%;z-index:-2}
+.audio-promo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#190e20 40%,#190e20e0 47%,transparent 70%);z-index:-1}
+.promo-copy{padding:clamp(23px,3vw,55px);max-width:58%}.promo-edition{font:400 .75rem var(--mono);letter-spacing:.12em;color:#d7e993}
+.promo-copy h2{font:600 clamp(3.2rem,5vw,6rem)/.96 DM,sans-serif;letter-spacing:-.075em;margin:13px 0 10px}
+.promo-copy h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.04em}
+.promo-copy p{font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.6;letter-spacing:-.03em;margin:0;color:#e8dfe8}
+.promo-actions{display:flex;gap:10px;margin-top:18px;align-items:center}.promo-actions a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:24px;padding:8px 18px;font-size:.92rem;font-weight:600}
+.promo-play{background:#d4ef84;color:#201324}.promo-play:hover{background:#e6ffa8}.promo-play span{font-size:.75rem}
+.promo-install{border:1px solid #a69aab}.promo-install:hover{background:#433348}
+@media(max-width:660px){.audio-promo{min-height:238px}.promo-copy{padding:20px;max-width:100%}.promo-art{width:58%;opacity:.65}.audio-promo::before{background:linear-gradient(90deg,#190e20 12%,#190e20c9 53%,transparent 88%)}.promo-copy h2{font-size:3.3rem}.promo-actions{gap:7px}.promo-actions a{padding:7px 13px}.topbar nav{gap:16px}}

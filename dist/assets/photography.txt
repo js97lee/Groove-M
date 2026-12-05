@@ -6,3 +6,6 @@ https://groove-web-sooty.vercel.app/assets/groove-logo.png
 서울약과 사진: 서울시 제공, 뉴스1 기사의 대표 사진.
 https://www.news1.kr/local/moi/6362234
 https://i3n.news1.kr/system/photos/2026/11/23/8227257/high.jpg
+
+Groove Daily original cover: podcast/frequency.webp, created with built-in ImageGen.
+A square premium independent electronic music journal album cover image, no text at all, no frame. High-end analog studio still life photograph of a single spectacular sculptural torus made of thin translucent optical glass and polished chrome wire ribs. Hundreds of parallel iridescent violet glass filaments curl into a tilted elliptical loop like a physical soundwave. Bright lilac highlights and a few acidic chartreuse reflections trace the upper rim, darker violet edges, near-black aubergine studio background with very subtle film grain. The loop twists in on itself, broadly spanning from bottom left to top right; asymmetrical, organic modulation of sound waves, sculptural not flat. A photorealistic macro image with bold strong silhouette, visible depth, well lit, magazine art direction, highly detailed. Leave some dark quiet space at the top left and lower left margins for typography that will be added separately, but fill most of the frame with the dramatic glass sculpture. No letters, words, no logo, no icons, no mockup, no musical notes, no microphone.
