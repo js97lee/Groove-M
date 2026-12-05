@@ -16,6 +16,13 @@
   const context = canvas.getContext("2d", {willReadFrequently:true});
   let active = null;
   let matched = null;
+  let matchMessage = "";
+  const explore = document.querySelector("#scan-explore");
+  const story = document.querySelector("#scan-story");
+  explore.addEventListener("click", () => {
+    const dialog = explore.closest("dialog");
+    if (dialog?.open) dialog.close();
+  });
 
   function release(session) {
     if (active !== session) return;
@@ -71,8 +78,7 @@
     const pack = packages.get(id);
     const playing = await window.YakgwaMusic.playPackageTrack(id);
     if (matched !== id || active) return;
-    status.textContent = playing ? pack.design + " 패키지를 인식했어요. 〈" + pack.title + "〉 재생 중입니다."
-      : pack.design + " 패키지를 인식했어요. 버튼을 눌러 〈" + pack.title + "〉을 들어보세요.";
+    status.textContent = matchMessage + (playing ? " 〈" + pack.title + "〉 재생 중입니다." : " 버튼을 눌러 〈" + pack.title + "〉을 들어보세요.");
     playButton.hidden = playing;
   }
 
@@ -87,20 +93,26 @@
       if (active !== session) return;
       if (data.type === "error") { problem(); return; }
       if (data.type === "ready") {
-        status.textContent = session.photo ? "사진 속 포장 그림을 확인하고 있어요." : "포장 앞면을 테두리에 맞추고 잠시 멈춰 주세요.";
+        status.textContent = session.photo ? "사진 속 포장 그림과 가운데 색을 확인하고 있어요." : "포장 정면을 비추거나 작은 점선 안에 한 색을 채우고 잠시 멈춰 주세요.";
         capture(session);
         return;
       }
       if (data.type !== "result") return;
-      const id = packages.has(data.id) ? data.id : null;
+      const place = data.id ? window.SeoulPlaces.byId.get(data.id) : window.SeoulPlaces.byColor.get(data.color);
+      const id = place?.id;
       session.streak = id && id === session.lastId ? session.streak + 1 : id ? 1 : 0;
       session.lastId = id;
       if (session.photo && !id) {
-        stopWith("사진에서 패키지를 찾지 못했어요. 상자 앞면 하나가 크게 보이는 사진으로 다시 시도해 주세요.");
+        stopWith("포장이나 뚜렷한 한 색을 찾지 못했어요. 사진 가운데에 한 가지 색이나 포장 앞면을 담아 주세요.");
         return;
       }
       if ((session.photo && id) || session.streak >= 3) {
         matched = id;
+        matchMessage = data.id ? place.name+" 패키지를 인식했어요. 연결 색은 "+place.label+"입니다." : place.label+" 계열 색을 인식했어요. "+place.name+"의 음악을 연결합니다.";
+        window.SeoulPlaces.showScan(id);
+        explore.textContent = place.name+" 소개와 3D 친구 보기";
+        explore.hidden = false;
+        if (story) { story.textContent=place.lines.join(" "); story.hidden=false; }
         release(session);
         startButton.querySelector("span:last-child").textContent = "다른 패키지 스캔";
         status.textContent = packages.get(id).design + " 패키지를 인식했어요. 음악을 연결합니다.";
@@ -115,6 +127,9 @@
   function startSession() {
     matched = null;
     playButton.hidden = true;
+    window.SeoulPlaces.clearScan();
+    explore.hidden=true;
+    if(story) story.hidden=true;
     const session = {lastId:null,streak:0};
     active = session;
     startButton.hidden = photoPick.hidden = true;
@@ -172,10 +187,10 @@
       if (active !== session) return;
       beginRecognition(session);
       session.hint = setTimeout(() => {
-        if (active === session) status.textContent = "포장 앞면 하나만 크게 비추고, 빛 반사가 생기면 각도를 조금 바꿔 보세요.";
+        if (active === session) status.textContent = "포장 정면이나 다섯 색 중 한 색을 밝은 곳에서 비춰 보세요.";
       },11000);
       session.deadline = setTimeout(() => {
-        if (active === session) stopWith("포장을 찾지 못해 카메라를 껐어요. 패키지 예시를 확인하고 다시 스캔해 주세요.");
+        if (active === session) stopWith("포장이나 뚜렷한 색을 찾지 못해 카메라를 껐어요. 패키지 예시를 확인하고 다시 스캔해 주세요.");
       },55000);
     } catch (error) {
       if (active !== session) return;

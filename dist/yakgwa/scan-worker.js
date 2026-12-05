@@ -1,6 +1,6 @@
 // jsfeat's browser build exposes its namespace on window, including inside this worker.
 self.window = self;
-importScripts("./jsfeat.min.js", "./recognition.js");
+importScripts("./jsfeat.min.js", "./recognition.js", "./color-scan.js");
 let bank;
 async function readPatterns() {
   const response = await fetch("./patterns.json");
@@ -23,8 +23,10 @@ self.onmessage = async ({data}) => {
       bank=await readPatterns();
       self.postMessage({type:"ready"});
     } else if (bank && data.type==="frame") {
-      const frame=PackageRecognition.features(new Uint8Array(data.buffer),data.width,data.height,450);
-      self.postMessage({type:"result",id:PackageRecognition.identify(frame,bank)});
+      const pixels=new Uint8Array(data.buffer);
+      const frame=PackageRecognition.features(pixels,data.width,data.height,450);
+      const id=PackageRecognition.identify(frame,bank);
+      self.postMessage({type:"result",id,color:id ? null : centeredColor(pixels,data.width,data.height)});
     }
   } catch { self.postMessage({type:"error"}); }
 };

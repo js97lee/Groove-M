@@ -25,6 +25,7 @@
     $("sample").setAttribute("aria-label", track.place + " 패키지로 " + track.title + (playing ? " 일시정지" : " 재생"));
     $("scene-count").textContent = String(index + 1).padStart(2, "0") + " / 05";
     $("landmark").textContent = track.place;
+    if (document.querySelector("[data-place-card=main]").dataset.current !== track.id) window.SeoulPlaces.show(track.id);
     $("cover").src = "../../playlist/" + track.id + "-front.webp";
     $("edition").textContent = track.edition;
     $("track-title").textContent = track.title;

@@ -5,6 +5,7 @@
   <title>서울약과 Sessions — Groove</title>
   <link rel="icon" href="../assets/groove.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../playlist/playlist.css"><link rel="stylesheet" href="./yakgwa.css">
+  <link rel="stylesheet" href="./places.css"><script defer src="./places.js"></script><script defer src="./friends.js"></script>
   <script defer src="../playlist/playlist.js"></script><script defer src="./camera.js"></script>
 </head><body>
   <a class="skip" href="#scan">스캔으로 이동</a>
@@ -23,9 +24,9 @@
       <div class="scanner-copy">
         <p class="scan-label" lang="en">Package to Music</p>
         <h2 id="scan-title">패키지에 담긴<br><em>서울을 듣다</em></h2>
-        <p>카메라에 서울약과 상자 한 개의 앞면을 비춰보세요. 풍경 그림을 알아보면 그 포장에 연결된 곡이 재생됩니다.</p>
+        <p>포장 정면을 비추거나 가운데 점선에 빨강·노랑·초록·파랑·보라 중 한 색을 채워보세요. 사진도 가운데 색을 읽어 장소 소개와 음악을 열어요.</p>
         <div class="scan-actions">
-          <button id="scan-start" type="button"><span class="camera-icon" aria-hidden="true"></span><span>카메라로 인식하기</span></button>
+          <button id="scan-start" type="button"><span class="camera-icon" aria-hidden="true"></span><span>카메라로 색상·패키지 인식</span></button>
           <button id="scan-stop" type="button" hidden>스캔 중지</button>
           <button id="scan-play" type="button" hidden>인식한 곡 재생</button>
           <button id="photo-pick" type="button">사진으로 인식</button>
@@ -33,15 +34,20 @@
           <a href="#playlist">직접 곡 선택</a>
         </div>
         <p class="scan-status" id="scan-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <p id="scan-story" hidden></p><a id="scan-explore" href="#place-experience" hidden>장소와 3D 친구 보기</a>
         <small class="device-note">카메라 영상은 이 기기에서만 처리합니다.</small>
       </div>
     </section>
+    <section id="place-experience" class="place-collection" aria-label="색으로 듣는 서울"><h2>색으로 듣는 서울</h2><div class="color-picker" role="group" aria-label="색으로 장소와 음악 선택"></div><div class="place-spread"><article data-place-card="main"></article>
+      <figure class="friend-figure" data-seoul-friend><div class="friend-stage"><img alt=""><canvas tabindex="0" hidden></canvas></div>
+        <figcaption class="friend-caption"><small>함께 걷는 3D 친구</small><strong>해치</strong><button type="button" disabled>돌려보기</button><a class="model-file" download>GLB 받기</a></figcaption>
+      </figure></div><p class="friend-credit">캐릭터 디자인 · 서울특별시　<a href="https://www.seoul.go.kr/seoul/symbol.do" target="_blank" rel="noopener noreferrer">해치와 소울프렌즈</a>　|　3D 목업 제작 · Groove</p></section>
     <details class="package-guide"><summary>인식할 수 있는 패키지 5종</summary>
       <ul><li data-package="honey-gate"><img src="./packages/honey-gate.webp" width="104" height="144" loading="lazy" alt="광화문 그림 패키지 앞면"><b>광화문</b><span>광화문 꿀빛</span></li>
-<li data-package="bukchon"><img src="./packages/bukchon.webp" width="104" height="144" loading="lazy" alt="한옥 골목 그림 패키지 앞면"><b>한옥 골목</b><span>북촌 느린 걸음</span></li>
-<li data-package="namsan"><img src="./packages/namsan.webp" width="104" height="144" loading="lazy" alt="남산 숲길 그림 패키지 앞면"><b>남산 숲길</b><span>남산 달맞이</span></li>
-<li data-package="dawn-bell"><img src="./packages/dawn-bell.webp" width="104" height="144" loading="lazy" alt="열기구 그림 패키지 앞면"><b>열기구</b><span>새벽 종각</span></li>
-<li data-package="moonlit-eaves"><img src="./packages/moonlit-eaves.webp" width="104" height="144" loading="lazy" alt="은빛 건축물 그림 패키지 앞면"><b>은빛 건축물</b><span>처마 끝의 달</span></li></ul><p>패키지 사진 제공 서울시 · 각 그림에 연결된 Groove 수록곡</p>
+<li data-package="bukchon"><img src="./packages/bukchon.webp" width="104" height="144" loading="lazy" alt="북촌한옥마을 그림 패키지 앞면"><b>북촌한옥마을</b><span>북촌 느린 걸음</span></li>
+<li data-package="namsan"><img src="./packages/namsan.webp" width="104" height="144" loading="lazy" alt="남산 하늘숲길 그림 패키지 앞면"><b>남산 하늘숲길</b><span>남산 달맞이</span></li>
+<li data-package="dawn-bell"><img src="./packages/dawn-bell.webp" width="104" height="144" loading="lazy" alt="여의도 서울달 그림 패키지 앞면"><b>여의도 서울달</b><span>새벽 종각</span></li>
+<li data-package="moonlit-eaves"><img src="./packages/moonlit-eaves.webp" width="104" height="144" loading="lazy" alt="동대문디자인플라자 그림 패키지 앞면"><b>동대문디자인플라자</b><span>처마 끝의 달</span></li></ul><p>패키지 사진 제공 서울시 · 각 그림에 연결된 Groove 수록곡</p>
     </details>
     <div class="detail-bottom">
       <section class="mix-deck" id="playlist" data-color="gold" aria-labelledby="mix-heading">

@@ -82,6 +82,7 @@
     cover.alt = row.dataset.alt;
     genre.textContent = row.dataset.edition === "templestay" ? "템플스테이 · AI 명상 연주곡" : originalGenre;
     player.dataset.color = row.dataset.color;
+    window.SeoulPlaces?.show(row.dataset.track);
     updateTime();
     updateState();
   }

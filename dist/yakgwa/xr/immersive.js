@@ -87,10 +87,21 @@
         const w=img.naturalWidth*scale, h=img.naturalHeight*scale;
         ctx.drawImage(img,242-w/2,321-h/2,w,h);
       }
-      label(String(sound.index+1).padStart(2,"0")+" / 05    "+track.place,465,210,32,"#f4ca78",650);
-      label(track.title,465,300,62,"#fff7e4",750);
-      label(track.edition+" · AI 경음악",465,370,34,"#d3ddcc");
-      label("패키지를 가리켜 선택하세요.",465,463,32,"#d3ddcc");
+      const place=window.SeoulPlaces.byId.get(track.id);
+      label(place.label+" · "+place.name,454,174,36,"#f4ca78",650);
+      label(track.title,454,247,54,"#fff7e4",750);
+      label(track.edition+" · 3D 친구 "+window.SeoulFriends.names[place.friend],454,297,28,"#d3ddcc");
+      let baseline=363;
+      for(const sentence of place.lines){
+        let line="";
+        for(const word of sentence.split(" ")){
+          const next=line ? line+" "+word : word;
+          ctx.font='500 27px sans-serif';
+          if(line && ctx.measureText(next).width>674){label(line,454,baseline,27,"#fff7e4");baseline+=34;line=word;}
+          else line=next;
+        }
+        label(line,454,baseline,27,"#fff7e4");baseline+=34;
+      }
       actions.slice(1).forEach(item => {
         const primary=item.id==="play";
         box(item.x,item.y,item.w,item.h,32,hover===item.id?"#ffdf99":primary?"#f1c474":"#31594d");
@@ -139,10 +150,14 @@
     gl.uniform3f(gl.getUniformLocation(program,"panel"),width,height,-depth);
     const projection=gl.getUniformLocation(program,"projection"),view=gl.getUniformLocation(program,"view");
     const panel=makePanel();
+    const friends=window.SeoulFriends, model=friends.create(gl);
+    const modelPose=friends.pose(.72,-.19,-1.42,.26,-.15);
     let last="";
     return {
       draw(frame,layer,hover) {
         const track=sound.tracks[sound.index];
+        model.select(window.SeoulPlaces.byId.get(track.id).friend);
+        gl.bindTexture(gl.TEXTURE_2D,texture);
         const key=[sound.index,sound.playing,track.packageImage.complete,hover].join("/");
         if(key!==last) {
           panel.draw(hover);
@@ -154,13 +169,17 @@
         for(const eye of frame.views) {
           const v=layer.getViewport(eye);
           gl.viewport(v.x,v.y,v.width,v.height);
+          gl.disable(gl.DEPTH_TEST); gl.useProgram(program);
+          gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(corner);gl.vertexAttribPointer(corner,2,gl.FLOAT,false,0,0);
+          gl.bindTexture(gl.TEXTURE_2D,texture);
           gl.uniformMatrix4fv(projection,false,eye.projectionMatrix);
           gl.uniformMatrix4fv(view,false,eye.transform.inverse.matrix);
           gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+          model.draw(friends.multiply(eye.projectionMatrix,friends.multiply(eye.transform.inverse.matrix,modelPose)));
         }
       },
       dispose() {
-        gl.deleteProgram(program); gl.deleteBuffer(buffer); gl.deleteTexture(texture);
+        model.dispose(); gl.deleteProgram(program); gl.deleteBuffer(buffer); gl.deleteTexture(texture);
       }
     };
   }

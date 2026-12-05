@@ -9,6 +9,7 @@
   <link rel="icon" href="./flower.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./app.css">
+  <link rel="stylesheet" href="../places.css"><script defer src="../places.js"></script><script defer src="../friends.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="../camera.js"></script>
   <script defer src="./immersive.js"></script>
@@ -26,7 +27,7 @@
         <h1 id="title">서울약과<br>소리 산책<span>.</span></h1>
         <p class="lead">약과 한 상자에 담긴 서울의 풍경을<br> 국악 선율로 만나보세요.</p>
         <div class="actions"><button id="xr-enter" type="button"><span class="visor" aria-hidden="true"></span> XR로 열기</button>
-          <button id="open-scanner" type="button">패키지 스캔</button></div>
+          <button id="open-scanner" type="button">색상·패키지 스캔</button></div>
         <p id="xr-status" role="status"></p>
       </div>
       <div class="stage">
@@ -37,14 +38,18 @@
         <div class="caption"><span id="scene-count">01 / 05</span><i></i><b id="landmark">광화문</b></div>
       </div>
     </section>
+    <section id="place-experience" class="place-collection" aria-label="색으로 듣는 서울"><h2>색으로 듣는 서울</h2><div class="color-picker" role="group" aria-label="색으로 장소와 음악 선택"></div><div class="place-spread"><article data-place-card="main"></article>
+      <figure class="friend-figure" data-seoul-friend><div class="friend-stage"><img alt=""><canvas tabindex="0" hidden></canvas></div>
+        <figcaption class="friend-caption"><small>함께 걷는 3D 친구</small><strong>해치</strong><button type="button" disabled>돌려보기</button><a class="model-file" download>GLB 받기</a></figcaption>
+      </figure></div><p class="friend-credit">캐릭터 디자인 · 서울특별시　<a href="https://www.seoul.go.kr/seoul/symbol.do" target="_blank" rel="noopener noreferrer">해치와 소울프렌즈</a>　|　3D 목업 제작 · Groove</p></section>
     <div class="collection">
       <section class="library" aria-labelledby="library-title"><header class="section-head"><h2 id="library-title">패키지 컬렉션</h2><span>5종 · 9분 23초</span></header>
         <ol class="songs">
           <li><button type="button" data-package="honey-gate" data-seconds="103" data-edition="국악풍 K-POP" aria-pressed="true"><img src="../packages/honey-gate.webp" alt=""><i>01</i><div><b>광화문</b><span>광화문 꿀빛</span></div><small>1:43</small><em aria-hidden="true">♪</em></button></li>
-          <li><button type="button" data-package="bukchon" data-seconds="113" data-edition="국악풍 K-POP" aria-pressed="false"><img src="../packages/bukchon.webp" alt=""><i>02</i><div><b>한옥 골목</b><span>북촌 느린 걸음</span></div><small>1:53</small><em aria-hidden="true">♪</em></button></li>
-          <li><button type="button" data-package="namsan" data-seconds="101" data-edition="국악풍 K-POP" aria-pressed="false"><img src="../packages/namsan.webp" alt=""><i>03</i><div><b>남산 숲길</b><span>남산 달맞이</span></div><small>1:41</small><em aria-hidden="true">♪</em></button></li>
-          <li><button type="button" data-package="dawn-bell" data-seconds="118" data-edition="템플스테이" aria-pressed="false"><img src="../packages/dawn-bell.webp" alt=""><i>04</i><div><b>열기구</b><span>새벽 종각</span></div><small>1:58</small><em aria-hidden="true">♪</em></button></li>
-          <li><button type="button" data-package="moonlit-eaves" data-seconds="126" data-edition="템플스테이" aria-pressed="false"><img src="../packages/moonlit-eaves.webp" alt=""><i>05</i><div><b>은빛 건축물</b><span>처마 끝의 달</span></div><small>2:06</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="bukchon" data-seconds="113" data-edition="국악풍 K-POP" aria-pressed="false"><img src="../packages/bukchon.webp" alt=""><i>02</i><div><b>북촌한옥마을</b><span>북촌 느린 걸음</span></div><small>1:53</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="namsan" data-seconds="101" data-edition="국악풍 K-POP" aria-pressed="false"><img src="../packages/namsan.webp" alt=""><i>03</i><div><b>남산 하늘숲길</b><span>남산 달맞이</span></div><small>1:41</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="dawn-bell" data-seconds="118" data-edition="템플스테이" aria-pressed="false"><img src="../packages/dawn-bell.webp" alt=""><i>04</i><div><b>여의도 서울달</b><span>새벽 종각</span></div><small>1:58</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="moonlit-eaves" data-seconds="126" data-edition="템플스테이" aria-pressed="false"><img src="../packages/moonlit-eaves.webp" alt=""><i>05</i><div><b>동대문디자인플라자</b><span>처마 끝의 달</span></div><small>2:06</small><em aria-hidden="true">♪</em></button></li>
         </ol>
       </section>
       <section class="player" aria-labelledby="player-title">
@@ -58,10 +63,10 @@
     </div>
     <footer><span>서울약과 소리 산책 <i>/</i> Groove</span><a href="../#news">서울약과 관련 뉴스</a></footer>
   </main>
-  <dialog id="scanner" aria-labelledby="scan-title"><header><h2 id="scan-title">패키지 스캔</h2><button type="button" id="close-scan" aria-label="스캔 창 닫기">×</button></header>
-    <p>서울약과 상자 한 개의 정면을 비추면 포장에 담긴 풍경을 찾아 음악을 재생해요.</p>
+  <dialog id="scanner" aria-labelledby="scan-title"><header><h2 id="scan-title">색상·패키지 스캔</h2><button type="button" id="close-scan" aria-label="스캔 창 닫기">×</button></header>
+    <p>포장 정면을 비추거나, 가운데 점선에 빨강·노랑·초록·파랑·보라 중 한 색을 채워 보세요. 사진은 가운데 색을 읽어요.</p>
     <div class="camera-box"><img src="../packages/honey-gate.webp" alt="비출 각도를 보여주는 광화문 포장 정면 예시"><video id="camera-view" autoplay muted playsinline hidden></video><div id="scan-guide" hidden><i></i></div></div>
     <div class="scan-buttons"><button id="scan-start" type="button"><span>카메라 켜기</span></button><button id="scan-stop" type="button" hidden>스캔 중지</button><button id="scan-play" type="button" hidden>인식한 곡 재생</button><button id="photo-pick" type="button">사진 선택</button><input id="scan-photo" type="file" accept="image/*" hidden></div>
-    <p id="scan-status" role="status"></p><small>카메라 영상과 사진은 기기 안에서만 처리해요.</small>
+    <p id="scan-status" role="status"></p><article data-place-card="scan" hidden></article><a id="scan-explore" href="#place-experience" hidden>장소와 3D 친구 보기</a><small>카메라 영상과 사진은 기기 안에서만 처리해요.</small>
   </dialog>
 </body></html>
