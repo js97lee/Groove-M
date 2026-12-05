@@ -9,13 +9,15 @@
   <link rel="icon" href="assets/groove.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/ttf" href="assets/instrument-serif-400-italic.ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./playlist/playlist.css">
   <script defer src="journal.js"></script>
+  <script defer src="./playlist/playlist.js"></script>
 </head>
 <body>
   <a class="skip" href="#issues">이슈 목록으로 이동</a>
   <header class="topbar frame">
     <a class="brand" href="./" aria-label="Groove 홈"><img src="assets/groove-glasses.svg" width="46" height="23" alt=""><span>Groove</span></a>
-    <nav aria-label="주 메뉴"><a href="./podcast/index.html">팟캐스트</a><a class="current" href="#issues" aria-current="page">Issues</a><button id="about" type="button">About</button></nav>
+    <nav aria-label="주 메뉴"><a href="#playlist">플리</a><a href="./podcast/index.html">팟캐스트</a><a class="current" href="#issues" aria-current="page">Issues</a><button id="about" type="button">About</button></nav>
   </header>
   <main class="frame">
     <section class="audio-promo" aria-labelledby="audio-promo-title">
@@ -61,14 +63,34 @@
                 <span class="yakgwa-name" id="yakgwa-title">서울 약과</span>
                 <span class="yakgwa-english" lang="en">Seoul Yakgwa</span>
               </span>
-              <img src="assets/seoul-yakgwa.webp" alt="서울의 명소가 그려진 서울약과 다섯 가지 포장과 서울시 캐릭터들" draggable="false">
+              <img src="./playlist/honey-gate-front.webp" alt="광화문 그림이 담긴 상자 위, 꽃무늬 면을 정면으로 보여주는 서울약과 플레이리스트 커버" draggable="false">
             </span>
-            <span class="caption"><span><span class="kicker">Food <i></i> Issue 02 · 뉴스1</span><span class="caption-title">콩비지를 넣어 오븐에 구운 서울약과</span><span class="photo-credit">사진 서울시 제공</span></span><span class="open-plus" aria-hidden="true">+</span></span>
+            <span class="caption"><span><span class="kicker">Food <i></i> Issue 02 · 뉴스1</span><span class="caption-title">콩비지를 넣어 오븐에 구운 서울약과</span><span class="photo-credit">플레이리스트 커버 · AI 이미지</span></span><span class="open-plus" aria-hidden="true">+</span></span>
           </a>
+          <a class="yakgwa-listen" href="#playlist" data-start-yakgwa><span aria-hidden="true">▶</span> 서울약과 플리 듣기</a>
         </article>
       </div>
       <div class="rail" aria-hidden="true"><span></span></div>
       <span id="announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+    </section>
+    <section id="playlist" aria-labelledby="mix-heading" data-color="gold">
+      <header class="mix-top"><h2 id="mix-heading">서울약과 <em lang="en">Sessions</em></h2><span>3 TRACKS · 5:18</span></header>
+      <div class="mix-layout">
+        <figure class="mix-art"><img src="./playlist/honey-gate-front.webp" width="1200" height="900" alt="광화문 그림 상자 위 약과의 정면 커버"><figcaption>Groove.</figcaption></figure>
+        <div class="mix-deck">
+          <p class="mix-kind" lang="en">Groove Originals</p><h3>국악풍 K-POP · AI 경음악</h3>
+          <ol class="mix-list" aria-label="재생할 곡 선택">
+            <li><button class="mix-track" type="button" aria-pressed="true" data-src="./playlist/honey-gate.mp3" data-cover="./playlist/honey-gate-front.webp" data-title="광화문 꿀빛" data-color="gold" data-duration="103" data-alt="광화문 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">01</span><span class="mix-title">광화문 꿀빛<span class="mix-desc">가야금풍 리프 · 팝 그루브</span></span><span class="mix-duration">1:43</span></button></li>
+            <li><button class="mix-track" type="button" aria-pressed="false" data-src="./playlist/bukchon.mp3" data-cover="./playlist/bukchon-front.webp" data-title="북촌 느린 걸음" data-color="jade" data-duration="113" data-alt="북촌 한옥 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">02</span><span class="mix-title">북촌 느린 걸음<span class="mix-desc">대금풍 선율 · 느긋한 R&B</span></span><span class="mix-duration">1:53</span></button></li>
+            <li><button class="mix-track" type="button" aria-pressed="false" data-src="./playlist/namsan.mp3" data-cover="./playlist/namsan-front.webp" data-title="남산 달맞이" data-color="plum" data-duration="101" data-alt="남산서울타워 그림을 담은 상자 위에서 꽃잎 윤곽이 온전히 보이는 약과 정면 커버"><span class="mix-num">03</span><span class="mix-title">남산 달맞이<span class="mix-desc">장구풍 타악 · 야간 신스팝</span></span><span class="mix-duration">1:41</span></button></li>
+          </ol>
+          <input class="mix-seek" type="range" min="0" max="103" value="0" step=".1" aria-label="플레이리스트 재생 위치">
+          <div class="mix-clock" aria-hidden="true"><span class="mix-current">0:00</span><span class="mix-total">1:43</span></div>
+          <div class="mix-controls"><button class="mix-skip mix-prev" type="button" aria-label="이전 곡"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2v12H3zm13 0v12l-10-6z"/></svg></button><button class="mix-play" type="button"><span class="mix-sign" aria-hidden="true"></span><span class="mix-play-label">재생</span></button><button class="mix-skip mix-next" type="button" aria-label="다음 곡"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4h2v12h-2zM4 4l10 6-10 6z"/></svg></button><button class="mix-repeat" type="button" aria-pressed="false">전체 반복</button></div>
+          <span class="mix-status visually-hidden" role="status"></span><p class="mix-error" role="status"></p>
+        </div>
+      </div>
+      <audio preload="metadata" aria-label="서울약과 음악"></audio>
     </section>
   </main>
   <footer class="frame"><span>© Groove Journal</span><span>Sound, objects &amp; everyday culture</span></footer>
