@@ -1,6 +1,6 @@
 const issues = [
   {
-    title: "On the Record"
+    title: "GROOVE XR — Feel the Groove"
   },
   {
     title: "Quiet Form",
