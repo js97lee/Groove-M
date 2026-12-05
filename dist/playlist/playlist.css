@@ -3,6 +3,9 @@
 #playlist{--mix-accent:#835121;--mix-soft:#f0e2ce;scroll-margin-top:20px;margin:clamp(40px,5vw,84px) 0 30px;border-top:1px solid var(--ink)}
 #playlist[data-color="jade"]{--mix-accent:#365b46;--mix-soft:#dce8de}
 #playlist[data-color="plum"]{--mix-accent:#644267;--mix-soft:#e9dced}
+#templestay{scroll-margin-top:20px}
+#playlist[data-color="mist"]{--mix-accent:#41566a;--mix-soft:#e1e7ea}
+#playlist[data-color="dusk"]{--mix-accent:#794c3a;--mix-soft:#f0e0d6}
 .mix-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:clamp(20px,2.3vw,38px) 0 19px}
 .mix-top h2{font:600 clamp(2rem,4.25vw,5rem)/1.04 DM,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.085em;margin:0}
 .mix-top h2 em{font:italic 400 1.12em/1 var(--serif);letter-spacing:-.045em}

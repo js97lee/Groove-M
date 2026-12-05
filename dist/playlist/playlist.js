@@ -6,6 +6,8 @@
   const playButton = player.querySelector(".mix-play");
   const repeatButton = player.querySelector(".mix-repeat");
   const cover = player.querySelector(".mix-art img");
+  const genre = player.querySelector(".mix-deck h3");
+  const originalGenre = genre.textContent;
   const seek = player.querySelector(".mix-seek");
   const now = player.querySelector(".mix-status");
   const clock = player.querySelector(".mix-current");
@@ -74,6 +76,7 @@
     audio.src = row.dataset.src;
     cover.src = row.dataset.cover;
     cover.alt = row.dataset.alt;
+    genre.textContent = row.dataset.edition === "templestay" ? "템플스테이 · AI 명상 연주곡" : originalGenre;
     player.dataset.color = row.dataset.color;
     updateTime();
     updateState();
@@ -150,5 +153,6 @@
       try { navigator.mediaSession.setActionHandler(action,handler); } catch {}
     }
   }
-  choose(0);
+  const firstTempleTrack = rows.findIndex(row => row.dataset.edition === "templestay");
+  choose(location.hash === "#templestay" && firstTempleTrack >= 0 ? firstTempleTrack : 0);
 })();
