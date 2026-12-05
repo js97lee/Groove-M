@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#113a30">
+  <meta name="description" content="서울약과 다섯 가지 포장에 담긴 서울의 풍경을 국악풍 연주곡으로 만나는 Android XR 문화체험 앱 목업">
+  <title>서울약과 소리 산책 · 서울시 문화체험 앱 목업</title>
+  <link rel="icon" href="./flower.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./app.js"></script>
+  <script defer src="../camera.js"></script>
+  <script defer src="./immersive.js"></script>
+</head>
+<body>
+  <a class="skip" href="#scene">체험으로 이동</a>
+  <header class="mast wrap">
+    <a class="identity" href="./"><img src="./flower.svg" alt="" width="42" height="42"><span><strong>서울약과</strong><small>서울시 문화체험 앱 · 콘셉트 목업</small></span></a>
+    <a class="back" href="../">Groove 매거진</a>
+  </header>
+  <main class="wrap">
+    <section id="scene" class="scene" aria-labelledby="title">
+      <div class="overlay"></div>
+      <div class="intro"><p class="scene-label"><i></i> Android XR <span>/</span> 공간 미리보기</p>
+        <h1 id="title">서울약과<br>소리 산책<span>.</span></h1>
+        <p class="lead">약과 한 상자에 담긴 서울의 풍경을<br> 국악 선율로 만나보세요.</p>
+        <div class="actions"><button id="xr-enter" type="button"><span class="visor" aria-hidden="true"></span> XR로 열기</button>
+          <button id="open-scanner" type="button">패키지 스캔</button></div>
+        <p id="xr-status" role="status"></p>
+      </div>
+      <div class="stage">
+        <button id="sample" type="button" aria-label="광화문 패키지로 광화문 꿀빛 재생">
+          <span class="frame-corners" aria-hidden="true"></span>
+          <img id="sample-image" src="../packages/honey-gate.webp" alt="광화문 그림 서울약과 패키지 정면" width="208" height="288">
+        </button>
+        <div class="caption"><span id="scene-count">01 / 05</span><i></i><b id="landmark">광화문</b></div>
+      </div>
+    </section>
+    <div class="collection">
+      <section class="library" aria-labelledby="library-title"><header class="section-head"><h2 id="library-title">패키지 컬렉션</h2><span>5종 · 9분 23초</span></header>
+        <ol class="songs">
+          <li><button type="button" data-package="honey-gate" data-seconds="103" data-edition="국악풍 K-POP" aria-pressed="true"><img src="../packages/honey-gate.webp" alt=""><i>01</i><div><b>광화문</b><span>광화문 꿀빛</span></div><small>1:43</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="bukchon" data-seconds="113" data-edition="국악풍 K-POP" aria-pressed="false"><img src="../packages/bukchon.webp" alt=""><i>02</i><div><b>한옥 골목</b><span>북촌 느린 걸음</span></div><small>1:53</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="namsan" data-seconds="101" data-edition="국악풍 K-POP" aria-pressed="false"><img src="../packages/namsan.webp" alt=""><i>03</i><div><b>남산 숲길</b><span>남산 달맞이</span></div><small>1:41</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="dawn-bell" data-seconds="118" data-edition="템플스테이" aria-pressed="false"><img src="../packages/dawn-bell.webp" alt=""><i>04</i><div><b>열기구</b><span>새벽 종각</span></div><small>1:58</small><em aria-hidden="true">♪</em></button></li>
+          <li><button type="button" data-package="moonlit-eaves" data-seconds="126" data-edition="템플스테이" aria-pressed="false"><img src="../packages/moonlit-eaves.webp" alt=""><i>05</i><div><b>은빛 건축물</b><span>처마 끝의 달</span></div><small>2:06</small><em aria-hidden="true">♪</em></button></li>
+        </ol>
+      </section>
+      <section class="player" aria-labelledby="player-title">
+        <header class="section-head"><h2 id="player-title">소리 재생기</h2><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></header>
+        <div class="sleeve"><img id="cover" src="../../playlist/honey-gate-front.webp" width="1200" height="900" alt=""><div><small id="edition">국악풍 K-POP</small><h3 id="track-title">광화문 꿀빛</h3><span>서울약과 Sessions</span></div></div>
+        <label class="sr" for="seek">재생 위치</label><input id="seek" type="range" min="0" max="103" step=".1" value="0">
+        <div class="clock"><span id="elapsed">0:00</span><span id="duration">1:43</span></div>
+        <div class="transport"><button id="prev" type="button" aria-label="이전 곡"><span aria-hidden="true">❮</span></button><button id="play" type="button" aria-label="재생"><span class="play-sign" aria-hidden="true"></span></button><button id="next" type="button" aria-label="다음 곡"><span aria-hidden="true">❯</span></button></div>
+        <span id="play-status" role="status"></span><audio id="music" src="../../playlist/honey-gate.mp3" preload="metadata"></audio>
+      </section>
+    </div>
+    <footer><span>서울약과 소리 산책 <i>/</i> Groove</span><a href="../#news">서울약과 관련 뉴스</a></footer>
+  </main>
+  <dialog id="scanner" aria-labelledby="scan-title"><header><h2 id="scan-title">패키지 스캔</h2><button type="button" id="close-scan" aria-label="스캔 창 닫기">×</button></header>
+    <p>서울약과 상자 한 개의 정면을 비추면 포장에 담긴 풍경을 찾아 음악을 재생해요.</p>
+    <div class="camera-box"><img src="../packages/honey-gate.webp" alt="비출 각도를 보여주는 광화문 포장 정면 예시"><video id="camera-view" autoplay muted playsinline hidden></video><div id="scan-guide" hidden><i></i></div></div>
+    <div class="scan-buttons"><button id="scan-start" type="button"><span>카메라 켜기</span></button><button id="scan-stop" type="button" hidden>스캔 중지</button><button id="scan-play" type="button" hidden>인식한 곡 재생</button><button id="photo-pick" type="button">사진 선택</button><input id="scan-photo" type="file" accept="image/*" hidden></div>
+    <p id="scan-status" role="status"></p><small>카메라 영상과 사진은 기기 안에서만 처리해요.</small>
+  </dialog>
+</body></html>

@@ -1,4 +1,5 @@
 (() => {
+  const workerURL = new URL("./scan-worker.js", document.currentScript.src);
   const view = document.querySelector("#camera-view");
   const guide = document.querySelector("#scan-guide");
   const startButton = document.querySelector("#scan-start");
@@ -76,7 +77,7 @@
   }
 
   function beginRecognition(session) {
-    const worker = new Worker("./scan-worker.js");
+    const worker = new Worker(workerURL);
     session.worker = worker;
     const problem = () => {
       if (active === session) stopWith("인식기를 불러오지 못했어요. 다시 스캔하거나 수록곡을 선택해 주세요.");
