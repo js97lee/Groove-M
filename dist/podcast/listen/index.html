@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="description" content="XR 글래스와 휴대폰으로 듣는 한국어 데일리 AI·IT 팟캐스트. 최신 방송과 회차별 기사 원문을 한 곳에서 만나세요.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="../../assets/groove-glasses.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="./audio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="Groove">
+  <meta property="og:title" content="Groove Daily — 데일리 AI 팟캐스트">
+  <meta property="og:description" content="XR 글래스와 휴대폰으로 듣는 한국어 데일리 AI·IT 팟캐스트. 최신 방송과 회차별 기사 원문을 한 곳에서 만나세요.">
+  <meta property="og:url" content="https://js97lee.github.io/Groove-M/podcast/">
+  <meta property="og:image" content="https://js97lee.github.io/Groove-M/assets/groove-share-white-v1.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="흰 배경에 검은 안경 아이콘과 Groove 로고">
+  <title>Groove Daily — 데일리 AI 팟캐스트</title>
+  <script defer src="./catalog.js"></script>
+  <script defer src="./player.js"></script>
+</head>
+<body class="audio-app">
+  <a class="skip" href="#player">플레이어로 이동</a>
+  <header class="topbar frame">
+    <a class="brand" href="../../index.html" aria-label="Groove 매거진 홈"><img src="../../assets/groove-glasses.svg" alt="" width="46" height="23"><span>Groove</span></a>
+    <nav aria-label="주 메뉴"><a href="../">소개</a><a href="../../index.html#issues">매거진</a><button class="install-trigger" type="button">앱 설치</button></nav>
+  </header>
+  <main class="frame audio-main">
+    <section class="daily-heading">
+      <div><p class="audio-label"><i></i> Daily AI podcast</p><h1>Groove <em>Daily</em></h1></div>
+      <p>XR 글래스와 휴대폰으로 듣는 <br><b>한국어 AI·IT 브리핑</b></p>
+    </section>
+    <section class="player" id="player" aria-label="팟캐스트 플레이어">
+      <div class="sleeve"><img src="./frequency.webp" alt="" width="600" height="600"><span class="sleeve-stamp">Groove<span>.</span> Audio</span><span class="sleeve-type" lang="en">Daily<br><em>Frequency</em></span></div>
+      <div class="deck">
+        <div class="deck-top"><span class="episode-meta" id="episode-meta">한국어 브리핑</span><button class="focus-opener" id="open-focus" aria-haspopup="dialog">집중 모드</button></div>
+        <h2 id="episode-title">최신 회차를 불러오는 중…</h2>
+        <p class="credit">AIB상! <i></i> AIB Inc. 제작 · AI 음성</p>
+        <div class="transport">
+          <div class="timeline"><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="재생 위치"><div class="times"><span id="elapsed">0:00</span><span id="duration">-:--</span></div></div>
+          <div class="play-row"><button class="play-key" data-play disabled><span class="play-symbol"></span><span data-play-label>재생</span></button><button class="skip-key" data-seconds="-15" aria-label="15초 뒤로">−15초</button><button class="skip-key" data-seconds="15" aria-label="15초 앞으로">+15초</button><select id="speed" aria-label="재생 속도"><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+          <p class="notice" id="player-notice" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <audio id="audio" preload="none"></audio>
+    <div class="below-player">
+      <section class="show-notes" aria-labelledby="notes-label"><div class="section-head"><h2 id="notes-label">이번 회차의 IT 이슈</h2><span class="audio-tag">SHOW NOTES</span></div>
+        <ol id="stories"></ol><button class="text-button" id="more-stories" hidden>모든 기사 보기</button>
+        <a id="source" class="source-link" href="https://www.aib.vote/news" target="_blank" rel="noopener noreferrer">방송 원문 보기</a>
+      </section>
+      <section class="episode-list" aria-labelledby="archive-label"><div class="section-head"><h2 id="archive-label">최근 회차</h2><button class="text-button" id="refresh">새로고침</button></div><div id="episodes"></div><p class="sync" id="sync" role="status"></p></section>
+    </div>
+  </main>
+  <footer class="frame"><span>© Groove Journal</span><span>Podcast by AIB Inc.</span></footer>
+  <dialog class="install-sheet" id="install-dialog" aria-labelledby="install-title"><div class="sheet-head"><span>Groove Daily</span><button data-close aria-label="닫기">×</button></div><h2 id="install-title">앱 설치</h2><p id="install-info"></p><button id="native-install" class="play-key" hidden>이 기기에 설치</button><button id="copy-app-url" class="text-button">앱 주소 복사</button><p id="copy-result" role="status"></p></dialog>
+  <dialog id="focus-dialog" aria-labelledby="focus-title"><div class="focus-head"><span>GROOVE DAILY</span><button data-close>집중 모드 닫기</button></div><div class="focus-content"><p class="audio-tag" id="focus-date"></p><h2 id="focus-title"></h2><p id="focus-time"></p><div class="focus-controls"><button data-seconds="-15" aria-label="15초 뒤로">−15초</button><button class="play-key" data-play disabled><span class="play-symbol"></span><span data-play-label>재생</span></button><button data-seconds="15" aria-label="15초 앞으로">+15초</button></div><p id="focus-notice" role="status"></p></div></dialog>
+</body></html>
