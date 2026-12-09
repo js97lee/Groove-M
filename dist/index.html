@@ -27,74 +27,57 @@
   <a class="skip" href="#issues">이슈 목록으로 이동</a>
   <header class="topbar frame">
     <a class="brand" href="./" aria-label="Groove 홈"><img src="assets/groove-glasses.svg" width="46" height="23" alt=""><span>Groove</span></a>
-    <nav aria-label="주 메뉴"><a href="./yakgwa/#playlist">플리</a><a href="./podcast/index.html">팟캐스트</a><a class="current" href="#issues" aria-current="page">Issues</a><button id="about" type="button">About</button></nav>
+    <nav aria-label="주 메뉴"><a href="./yakgwa/#playlist">플리</a><a href="../Groove-Daily/#about">팟캐스트</a><a class="current" href="#issues" aria-current="page">Issues</a><button id="about" type="button">About</button></nav>
   </header>
   <main class="frame">
-    <section class="intro" id="issues" aria-labelledby="page-title">
+    <section class="intro" aria-labelledby="page-title">
       <div><div class="eyebrow"><i></i>Independent culture journal</div>
       <h1 id="page-title" lang="en">Issue <em>Archive</em></h1></div>
       <p>소리와 사물을 들여다보는 독립 매거진.<br>Groove는 한 호에 하나의 주제를 담습니다.</p>
     </section>
-    <section aria-labelledby="collection" aria-roledescription="캐러셀" class="collection">
-      <div class="utility">
-        <h2 id="collection" class="visually-hidden">이슈 목록</h2>
-        <nav class="issue-index" aria-label="이슈 상세 바로가기">
-          <a href="https://groove-web-sooty.vercel.app/landing" aria-current="true"><small>01</small> XR</a>
-          <a href="./yakgwa/"><small>02</small> 서울약과</a>
-          <a href="./podcast/"><small>03</small> 팟캐스트</a>
-        </nav>
-        <span class="count" aria-hidden="true"><b id="number">01</b><span>/</span>03</span>
-      </div>
-      <div class="carousel-stage">
-        <button class="carousel-turn" id="prev" type="button" aria-label="이전 이슈" title="이전 이슈" aria-controls="track"><span aria-hidden="true"></span></button>
-        <button class="carousel-turn" id="next" type="button" aria-label="다음 이슈" title="다음 이슈" aria-controls="track"><span aria-hidden="true"></span></button>
-        <div class="track" id="track" tabindex="0" aria-label="이슈 카드. 좌우 방향키로 이동할 수 있습니다.">
-          <article class="card groove-xr" id="groove-xr" data-issue="Groove XR" aria-labelledby="xr-title">
-            <a class="issue-link" href="https://groove-web-sooty.vercel.app/landing" aria-label="GROOVE XR — 칵테일의 분위기를 음악으로 연결하는 랜딩페이지 열기">
-              <span class="cover">
-                <span class="edition">VOL. 01</span>
-                <img src="assets/groove-xr-glasses.jpg" alt="GROOVE XR 스마트 글래스" fetchpriority="high" draggable="false">
-                <span class="xr-type" aria-hidden="true" lang="en">Feel the Groove</span>
-              </span>
-              <div class="issue-body">
-                <p class="kicker">XR Music <i></i> Issue 01</p><h2 class="issue-title" id="xr-title">GROOVE XR</h2>
-                <p class="issue-description">칵테일의 분위기를 읽고, 어울리는 음악을 추천하는 XR 글래스.</p>
-                <span class="source-link">Groove XR 열기</span>
-              </div>
-            </a>
-          </article>
-          <article class="card yakgwa" id="seoul-yakgwa" data-issue="서울약과" aria-labelledby="yakgwa-title">
-            <a class="issue-link" href="./yakgwa/" aria-label="서울약과 상세 열기 — 패키지 스캔, 플레이리스트, 뉴스">
-              <span class="cover">
-                <img src="./playlist/honey-gate-front.webp" alt="꽃무늬 약과 정면과 광화문 그림 상자" width="1200" height="900" draggable="false">
-                <span class="edition">VOL. 02</span><span class="art-credit">AI 커버</span>
-              </span>
-              <div class="issue-body">
-                <p class="kicker">Food &amp; Music <i></i> Issue 02</p><h2 class="issue-title" id="yakgwa-title">서울약과</h2>
-                <p class="issue-description">약과 상자에 그려진 서울을 비추면, 그 풍경에 어울리는 음악이 흐릅니다.</p>
-                <p class="issue-newsline"><b>뉴스1</b> 콩비지를 넣어 오븐에 구운 서울약과</p>
-                <span class="source-link">서울약과 상세 보기</span>
-              </div>
-            </a>
-          </article>
-          <article class="card daily" id="groove-daily" data-issue="Groove Daily 팟캐스트" aria-labelledby="daily-title">
-            <a class="issue-link" href="./podcast/" aria-label="Groove Daily 팟캐스트 상세 열기">
-              <span class="cover">
-                <img src="./podcast/frequency.webp" width="900" height="900" alt="보랏빛 유리 파형을 담은 Groove Daily 표지" draggable="false">
-                <span class="edition">VOL. 03</span><span class="daily-type" lang="en">Groove <em>Daily</em></span>
-              </span>
-              <div class="issue-body">
-                <p class="kicker">Podcast <i></i> Issue 03</p><h2 class="issue-title" id="daily-title">데일리 AI 팟캐스트</h2>
-                <p class="issue-description">XR 글래스와 휴대폰으로 듣는 한국어 AI·IT 뉴스 브리핑.</p>
-                <p class="issue-newsline"><b>회차 뉴스</b> <time id="daily-news-date" datetime="2026-12-05">2026.12.05</time><br><span id="daily-story">엔비디아·오픈AI 악재에 나스닥 2.37% 급락</span></p>
-                <span class="source-link">팟캐스트 상세 보기</span>
-              </div>
-            </a>
-          </article>
-        </div>
-      </div>
-      <div class="rail" aria-hidden="true"><span></span></div>
-      <span id="announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+    <section class="issue-list" id="issues" aria-label="이슈 목록">
+      <article class="card groove-xr" id="groove-xr" aria-labelledby="xr-title">
+        <a class="issue-link" href="https://groove-web-sooty.vercel.app/landing" aria-label="GROOVE XR — 칵테일의 분위기를 음악으로 연결하는 랜딩페이지 열기">
+          <span class="cover">
+            <span class="edition">VOL. 01</span>
+            <img src="assets/groove-xr-glasses.jpg" alt="GROOVE XR 스마트 글래스" fetchpriority="high" draggable="false">
+            <span class="xr-type" aria-hidden="true" lang="en">Feel the Groove</span>
+          </span>
+          <div class="issue-body">
+            <p class="kicker">XR Music <i></i> Issue 01</p><h2 class="issue-title" id="xr-title">GROOVE XR</h2>
+            <p class="issue-description">칵테일의 분위기를 읽고, 어울리는 음악을 추천하는 XR 글래스.</p>
+            <span class="source-link">Groove XR 열기</span>
+          </div>
+        </a>
+      </article>
+      <article class="card yakgwa" id="seoul-yakgwa" aria-labelledby="yakgwa-title">
+        <a class="issue-link" href="https://js97lee.github.io/seoul-yakgwa2612/?v=5458566" aria-label="서울약과 — 서울을 한번 둘러보세요! 열기">
+          <span class="cover">
+            <img src="assets/seoul-yakgwa-gwanghwamun-cover.webp" alt="짙은 자주색 배경에 나란히 세운 꽃약과와 광화문 서울약과 패키지 정면" width="1200" height="900" draggable="false">
+            <span class="edition">VOL. 02</span><span class="art-credit">AI 커버</span>
+          </span>
+          <div class="issue-body">
+            <p class="kicker">Food &amp; Music <i></i> Issue 02</p><h2 class="issue-title" id="yakgwa-title">서울약과</h2>
+            <p class="issue-description">약과 상자에 그려진 서울을 비추면, 그 풍경에 어울리는 음악이 흐릅니다.</p>
+            <p class="issue-newsline"><b>뉴스1</b> 콩비지를 넣어 오븐에 구운 서울약과</p>
+            <span class="source-link">서울약과 상세 보기</span>
+          </div>
+        </a>
+      </article>
+      <article class="card daily" id="groove-daily" aria-labelledby="daily-title">
+        <a class="issue-link" href="../Groove-Daily/#about" aria-label="Groove daily 팟캐스트 랜딩 열기">
+          <span class="cover">
+            <img src="assets/groove-daily-glass-wave-cover.webp" width="1200" height="900" alt="남색 배경에서 보랏빛 유리 원반들이 소리의 파형을 이루는 Groove daily 표지" draggable="false">
+            <span class="edition">VOL. 03</span><span class="daily-type" lang="en">Groove <em>daily</em></span>
+          </span>
+          <div class="issue-body">
+            <p class="kicker">Podcast <i></i> Issue 03</p><h2 class="issue-title" id="daily-title">데일리 AI 팟캐스트</h2>
+            <p class="issue-description">XR 글래스와 휴대폰으로 듣는 한국어 AI·IT 뉴스 브리핑.</p>
+            <p class="issue-newsline"><b>회차 뉴스</b> <time id="daily-news-date" datetime="2026-12-05">2026.12.05</time><br><span id="daily-story">엔비디아·오픈AI 악재에 나스닥 2.37% 급락</span></p>
+            <span class="source-link">Groove daily 열기</span>
+          </div>
+        </a>
+      </article>
     </section>
   </main>
   <footer class="frame"><span>© Groove Journal</span><span>Sound, objects &amp; everyday culture</span></footer>
